@@ -1,49 +1,22 @@
 # kuntschik.online
 
-To create a new post, add a file with the naming convention `YYYY-MM-DD-title.md` to the appropriate language directory. Include the following front matter: 
+Source repository for [kuntschik.online](https://kuntschik.online), the personal website of Philipp Kuntschik.
 
-```yaml
----
-layout: post
-permalink: your-post-slug
-page_id: unique-page-id
-lang: en  # or 'de' for German
----
+## Links
 
-Your post content here...
-```
+- [About](https://kuntschik.online/about)
+- [Contact](https://kuntschik.online/contact)
+- [LinkedIn](https://linkedin.com/in/PhilippKuntschik)
 
-#### Pages
+## Technology
 
-Pages are stored in the `_pages` directory, also organized by language. To create a new page, add a markdown file to the appropriate language directory with the necessary front matter.
+Static site built with [Jekyll 4](https://jekyllrb.com/). Bilingual (German / English), served without javascript, cookies, logins or analytics.
 
-### File Structure
+### Plugins
 
-- `_config.yml`: Main configuration file
-- `_data/`: Contains language-specific strings and data
-- `_includes/`: Template partials
-- `_layouts/`: Page layouts
-- `_pages/`: Site pages organized by language
-- `_posts/`: Blog posts organized by language
-- `_sass/`: SCSS stylesheets
-- `assets/`: Static assets like images, CSS, and JavaScript
-
-## Deployment
-
-### Building for Production
-
-To build the site for production:
-
-```
-JEKYLL_ENV=production bundle exec jekyll build
-```
-
-This will generate the static site in the `_site` directory.
-
-### Deployment Process
-
-1. Build the site as described above
-2. Upload the contents of the `_site` directory to your web server
-3. Ensure proper server configuration for handling multilingual content
-
-For automated deployments, consider setting up a CI/CD pipeline using GitHub Actions, GitLab CI, or similar services.
+| Plugin | Purpose |
+|--------|---------|
+| [jekyll-polyglot](https://github.com/untra/polyglot) | Multilingual content with shared page IDs and language switching |
+| [jekyll-seo-tag](https://github.com/jekyll/jekyll-seo-tag) | OpenGraph, Twitter Cards, canonical URLs and JSON-LD |
+| [jekyll-feed](https://github.com/jekyll/jekyll-feed) | Atom feed generation |
+| [jekyll-redirect-from](https://github.com/jekyll/jekyll-redirect-from) | URL redirects via frontmatter |
