@@ -1,0 +1,11 @@
+<div class="left sm-width-full py-1 mt-1 mt-lg-0">
+  {% include mobile-nav.html %}
+  {% if include.show_title %}
+  <a class="align-middle link-primary text-accent" href="{{ site.baseurl }}/">
+    {{ site.data[site.active_lang].i18n-strings.title }}
+  </a>
+  {% endif %}
+</div>
+<ul class="list-reset right desktop-nav {{ include.nav_classes }}">
+  {% include nav-links.html %}
+</ul>

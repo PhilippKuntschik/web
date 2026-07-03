@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="{{ site.active_lang }}">
+
+  {% include head.html %}
+
+  <body>
+
+    <header class="border-bottom-thick px-2 clearfix">
+      {% include header.html show_title=true nav_classes="sm-width-full mt-lg-1 mb-2 mb-lg-1" %}
+    </header>
+
+    <main style="flex: 1 0 auto;">
+      {{ content }}
+    </main>
+
+    {% include footer.html %}
+
+  </body>
+
+</html>

@@ -1,0 +1,105 @@
+# Welcome to Jekyll!
+#
+# This config file is meant for settings that affect your whole blog, values
+# which you are expected to set up once and rarely edit after that. If you find
+# yourself editing this file very often, consider using Jekyll's data files
+# feature for the data you need to update frequently.
+#
+# For technical reasons, this file is *NOT* reloaded automatically when you use
+# 'bundle exec jekyll serve'. If you change this file, please restart the server process.
+#
+# If you need help with YAML syntax, here are some quick references for you:
+# https://learn-the-web.algonquindesign.ca/topics/markdown-yaml-cheat-sheet/#yaml
+# https://learnxinyminutes.com/docs/yaml/
+#
+# Site settings
+# These are used to personalize your new site. If you look in the HTML files,
+# you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
+# You can create any custom variable you would like, and they will be accessible
+# in the templates via {{ site.myvariable }}.
+
+url: "https://kuntschik.online"
+baseurl: "" # the subpath of your site, e.g. /blog
+title: "Philipp Kuntschik"
+
+# Build settings
+
+plugins:
+  - jekyll-feed
+  - jekyll-polyglot
+  - jekyll-redirect-from
+  - jekyll-seo-tag
+
+# jekyll-seo-tag configs
+logo: "/assets/favicon.ico"
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: "/assets/favicon.ico"
+      author:
+        name: "Philipp Kuntschik"
+        url: "https://kuntschik.online"
+      seo_description_max_words: 200
+
+# Social profiles — top-level (site.social) so jekyll-seo-tag emits them as
+# JSON-LD `sameAs` on the homepage. Must NOT live under `defaults:` (that becomes
+# page.social, which seo-tag ignores).
+social:
+  name: "Philipp Kuntschik"
+  links:
+    - "https://github.com/PhilippKuntschik"
+    - "https://www.linkedin.com/in/PhilippKuntschik"
+    - "https://orcid.org/0000-0001-9770-3279"
+    - "https://sciprofiles.com/profile/philippkuntschik"
+    - "https://www.researchgate.net/profile/Philipp-Kuntschik"
+    - "https://aclanthology.org/people/philipp-kuntschik/"
+    - "https://scholar.google.com/citations?user=NwZCZksAAAAJ"
+    - "https://dblp.org/pid/204/3785.html"
+
+# jekyll-polyglot configs
+languages: ["en", "de"]
+default_lang: "de"
+exclude_from_localization: ["assets", "/p/", "/fonts/", "javascript", "images", "css", "public", "sitemap", "jsonld", "/api/"]
+parallel_localization: true
+lang_from_path: true
+# In Jekyll 4.0 , SCSS source maps will generate improperly due to how Polyglot
+# operates. The workaround is to disable the CSS sourcemaps. Adding the following
+#  to your config.yml will disable sourcemap generation:
+sass:
+  sourcemap: never
+
+# theme and layout settings
+theme_color: kuntschik
+
+collections:
+  fragments:
+    output: false
+
+include: ["_pages", ".htaccess"]
+
+
+# Exclude from processing.
+# The following items will not be processed, by default.
+# Any item listed under the `exclude:` key here will be automatically added to
+# the internal "default list".
+#
+# Excluded items can be processed by explicitly listing the directories or
+# their entries' file path in the `include:` list.
+#
+# exclude:
+#   - .sass-cache/
+#   - .jekyll-cache/
+#   - gemfiles/
+#   - Gemfile
+#   - Gemfile.lock
+#   - node_modules/
+#   - vendor/bundle/
+#   - vendor/cache/
+#   - vendor/gems/
+#   - vendor/ruby/
+exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - README.md

@@ -1,0 +1,10 @@
+{% assign header_pages = site.pages | sort: "nav-order" %}
+{% for header_page in header_pages %}
+    {% if header_page.exclude_from_nav != true and header_page.title %}
+        <li class="inline-block">
+            <a class="align-middle link-primary header-link mr-2{% if header_page.nav_highlight %} nav-highlight{% endif %}" href="{{ header_page.url | prepend: site.baseurl }}">
+                {{ header_page.nav_title | default: header_page.title }}
+            </a>
+        </li>
+    {% endif %}
+{% endfor %}

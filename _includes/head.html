@@ -1,0 +1,26 @@
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer-when-downgrade">
+
+  {% seo canonical=false %}
+  {% if page.layout == "home" %}{% include seo-data.html %}{% endif %}
+
+  <meta name="keywords" content="{{ page.keywords | default: site.data[site.active_lang].i18n-strings.keywords }}">
+
+  <!-- multi lang-->
+  <meta http-equiv="Content-Language" content="{{site.active_lang}}">
+  {% I18n_Headers %}
+
+  {% assign user_url = site.url | append: site.baseurl %}
+  {% assign full_base_url = user_url | default: site.github.url %}
+  <link rel="icon" href="{{ "/assets/favicon.ico" | prepend: full_base_url }}" sizes="16x16 32x32 48x48" type="image/x-icon">
+  <link rel="icon" href="{{ "/assets/favicon-192.png" | prepend: full_base_url }}" sizes="192x192" type="image/png">
+  <link rel="icon" href="{{ "/assets/favicon-512.png" | prepend: full_base_url }}" sizes="512x512" type="image/png">
+  <link rel="apple-touch-icon" href="{{ "/assets/apple-touch-icon.png" | prepend: full_base_url }}">
+  <link rel="preload" href="/fonts/roboto-flex.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ "/assets/style.css" | prepend: full_base_url }}">
+
+  <link rel="alternate" type="application/rss+xml" title="{{ site.data[site.active_lang].i18n-strings.title }}" href="{{ "/feed.xml" | prepend: site.baseurl | prepend: site.url }}">
+</head>

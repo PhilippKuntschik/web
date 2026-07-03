@@ -1,0 +1,68 @@
+<svg width="100%" viewBox="0 0 620 290" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+
+<!--
+  Boxen: w=120 h=70
+  KI-Agent:  x=36  y=76  cx=96  cy=111
+  Proxy:     x=196 y=76  cx=256 cy=111
+  OpenBao:   x=196 y=186 cx=256 cy=221
+  Git Host:  x=446 y=76  cx=506 cy=111
+
+  Worker Node: padding=20 um die 3 inneren Boxen
+    left:   36-20=16
+    top:    76-32=44  (32 für Label-Zeile)
+    right:  316+20=336  → width=336-16=320
+    bottom: 256+20=276  → height=276-44=232
+-->
+
+<!-- ═══ WORKER NODE ═══ -->
+<rect x="16" y="44" width="320" height="230" rx="12" fill="none" stroke="#85B7EB" stroke-width="0.5" stroke-dasharray="6 4"/>
+<text x="32" y="60" style="fill:#85B7EB;letter-spacing:1px;font-size:11px;font-family:-apple-system,system-ui,sans-serif">WORKER NODE</text>
+
+<!-- KI-AGENT -->
+<rect x="36" y="76" width="120" height="70" rx="8" stroke-width="0.5" style="fill:rgb(12,68,124);stroke:rgb(133,183,235)"/>
+<text x="96" y="94" text-anchor="middle" dominant-baseline="central" style="fill:rgb(133,183,235);font-size:12px;font-family:-apple-system,system-ui,sans-serif">KI-AGENT</text>
+<text x="96" y="112" text-anchor="middle" dominant-baseline="central" style="fill:rgb(181,212,244);font-size:14px;font-weight:500;font-family:-apple-system,system-ui,sans-serif">OpenClaw</text>
+<text x="96" y="130" text-anchor="middle" dominant-baseline="central" style="fill:rgb(133,183,235);font-size:10px;font-family:-apple-system,system-ui,sans-serif">kein Token</text>
+
+<text x="96" y="158" text-anchor="middle" style="fill:rgba(255,255,255,0.3);font-size:9px;font-style:italic;font-family:-apple-system,system-ui,sans-serif">sieht nur localhost</text>
+
+<!-- Pfeil Agent → Proxy -->
+<line x1="158" y1="111" x2="194" y2="111" stroke="#97C459" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="176" y="103" text-anchor="middle" style="font-size:10px;fill:#97C459;font-family:-apple-system,system-ui,sans-serif">API-Call</text>
+
+<!-- PROXY -->
+<rect x="196" y="76" width="120" height="70" rx="8" stroke-width="0.5" style="fill:rgb(39,80,10);stroke:rgb(151,196,89)"/>
+<text x="256" y="94" text-anchor="middle" dominant-baseline="central" style="fill:rgb(151,196,89);font-size:12px;font-family:-apple-system,system-ui,sans-serif">PROXY (Sidecar)</text>
+<text x="256" y="112" text-anchor="middle" dominant-baseline="central" style="fill:rgb(192,221,151);font-size:14px;font-weight:500;font-family:-apple-system,system-ui,sans-serif">Caddy</text>
+<text x="256" y="130" text-anchor="middle" dominant-baseline="central" style="fill:rgb(151,196,89);font-size:10px;font-family:-apple-system,system-ui,sans-serif">Token-Injection</text>
+
+<!-- OPENBAO -->
+<rect x="196" y="186" width="120" height="70" rx="8" stroke-width="0.5" style="fill:rgb(99,56,6);stroke:rgb(239,159,39)"/>
+<text x="256" y="204" text-anchor="middle" dominant-baseline="central" style="fill:rgb(239,159,39);font-size:12px;font-family:-apple-system,system-ui,sans-serif">SECRETS-AGENT</text>
+<text x="256" y="222" text-anchor="middle" dominant-baseline="central" style="fill:rgb(250,199,117);font-size:14px;font-weight:500;font-family:-apple-system,system-ui,sans-serif">OpenBao</text>
+<text x="250" y="240" text-anchor="middle" dominant-baseline="central" style="fill:rgb(239,159,39);font-size:10px;font-family:-apple-system,system-ui,sans-serif">Auth-Token</text>
+
+<!-- Pfeil OpenBao → Proxy -->
+<line x1="256" y1="186" x2="256" y2="148" stroke="#EF9F27" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<text x="260" y="170" style="font-size:10px;fill:#EF9F27;font-family:-apple-system,system-ui,sans-serif">Auth-Token</text>
+
+<!-- kein Token-Zugriff -->
+<path d="M96 148 L96 221 L194 221" fill="none" stroke="#E24B4A" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.45"/>
+<line x1="178" y1="213" x2="190" y2="229" stroke="#E24B4A" stroke-width="1.2" opacity="0.6"/>
+<line x1="190" y1="213" x2="178" y2="229" stroke="#E24B4A" stroke-width="1.2" opacity="0.6"/>
+<text x="135" y="214" text-anchor="middle" style="font-size:9px;fill:rgba(226,75,74,0.65);font-family:-apple-system,system-ui,sans-serif">kein Token-Zugriff</text>
+
+<!-- Pfeil Proxy → Git Host -->
+<line x1="318" y1="111" x2="444" y2="111" stroke="#97C459" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="381" y="103" text-anchor="middle" style="font-size:10px;fill:#97C459;font-family:-apple-system,system-ui,sans-serif">API-Call + Auth-Token</text>
+<text x="381" y="122" text-anchor="middle" style="font-size:9px;fill:rgba(255,255,255,0.3);font-style:italic;font-family:-apple-system,system-ui,sans-serif">(via HTTPS)</text>
+
+<!-- GIT HOST -->
+<rect x="446" y="76" width="120" height="70" rx="8" stroke-width="0.5" style="fill:rgb(12,68,124);stroke:rgb(133,183,235)"/>
+<text x="506" y="94" text-anchor="middle" dominant-baseline="central" style="fill:rgb(133,183,235);font-size:12px;font-family:-apple-system,system-ui,sans-serif">GIT HOST</text>
+<text x="506" y="112" text-anchor="middle" dominant-baseline="central" style="fill:rgb(181,212,244);font-size:14px;font-weight:500;font-family:-apple-system,system-ui,sans-serif">Forgejo</text>
+<text x="506" y="130" text-anchor="middle" dominant-baseline="central" style="fill:rgb(133,183,235);font-size:10px;font-family:-apple-system,system-ui,sans-serif">Branch · MR · API</text>
+</svg>

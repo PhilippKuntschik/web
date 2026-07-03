@@ -1,0 +1,8 @@
+{% assign section_pages = site.fragments | where: "page_id", include.id | where: "lang", site.active_lang %}
+{% for section_page in section_pages limit: 1 %}
+<div class="home-section">
+  <div class="container mx-auto px-2 py-4">
+    {{ section_page.content }}
+  </div>
+</div>
+{% endfor %}

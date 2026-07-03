@@ -1,0 +1,38 @@
+# kuntschik.online
+
+> Personal website of Philipp Kuntschik. Available in German (default) and English (/en/).
+
+## About
+
+Philipp Kuntschik is a Senior Expert at Cyberfy Consulting AG, leading the "Data & AI Consulting Practice". He supports organizations in strategically and operationally leveraging data and AI — from architecture and governance to implementation. He is based in Switzerland.
+
+He also serves as Expert Group Lead at the Data Innovation Alliance and as a member of the advisory board at GRdigital (AI & Data Platforms). He teaches "Agile Software Development" at the University of Applied Sciences of the Grisons (FHGR).
+
+## Site structure
+
+- [Homepage](https://kuntschik.online/): Overview and introduction
+- [Services](https://kuntschik.online/services): Training, Technology Advisory, Governance, Platform Engineering
+- [Vitae](https://kuntschik.online/vitae): Professional background, experience, and education
+- [Now](https://kuntschik.online/now): What Philipp is currently focused on
+- [Notes](https://kuntschik.online/blog): Articles on data, AI, security, and infrastructure
+- [Contact](https://kuntschik.online/contact): Email, LinkedIn, Unoffice Hours, PGP
+
+## English versions
+
+- [Homepage](https://kuntschik.online/en/)
+- [Services](https://kuntschik.online/en/services)
+- [Vitae](https://kuntschik.online/en/vitae)
+- [Now](https://kuntschik.online/en/now)
+- [Contact](https://kuntschik.online/en/contact)
+
+## Structured data
+
+- [JSON-LD](https://kuntschik.online/jsonld.json): Schema.org Person and ProfessionalService (English)
+
+## Topics covered
+
+- Data strategy and architecture
+- AI governance and EU AI Act
+- Cybersecurity and infrastructure
+- Platform engineering
+- Training and enablement for organizations

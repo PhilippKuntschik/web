@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{ site.active_lang }}">
+
+{% include head.html %}
+
+<body>
+  <div>
+    {% include landing/hero.html %}
+
+
+    {% comment %}{% include landing/section.html id="fragments/landing/about" %}{% endcomment %}
+
+    {% comment %}{% include landing/section.html id="fragments/landing/contact" %}{% endcomment %}
+
+    {%- if site.posts.size > 0 -%}
+    <div class="container mx-auto px-2 py-4">
+      {% for post in site.posts %}
+      {% include post_block.html %}
+      {% endfor %}
+    </div>
+    {%- endif -%}
+
+    <div class="container mx-auto px-2 py-4">
+      {% include faq.html %}
+    </div>
+
+  </div>
+
+  {% include footer.html %}
+
+</body>
+
+</html>

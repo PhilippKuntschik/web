@@ -1,0 +1,13 @@
+{% assign cards = site.fragments | where_exp: "p", "p.page_id contains 'fragments/services/' and p.lang == site.active_lang" | sort: "page_id" %}
+<div class="home-section">
+  <div class="container mx-auto py-4">
+    <div class="landing-row font-smoothing">
+      {% for card in cards %}
+      <a href="{{ card.links_to }}" class="no-underline landing-card">
+        <h2>{{ card.title }}</h2>
+        <p class="h4 font-smoothing">{{ card.content | strip_html | strip }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>

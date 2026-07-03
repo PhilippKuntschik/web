@@ -1,0 +1,19 @@
+<div class="border-top-thin clearfix mt-2 mt-lg-4">
+  <div class="container mx-auto px-2">
+    <p class="col-9 sm-width-full left py-2 mb-0">{{ site.data[site.active_lang].i18n-strings.footer_disclaimer }}<a class="text-accent" href="https://github.com/{{ site.data.global.github_username }}/{{ site.data.global.github_repo }}">GitHub</a></p>
+    <ul class="list-reset right clearfix sm-width-full py-2 mb-2 mb-lg-0">
+      <li class="inline-block mr-2">
+        <a href="{{ site.url }}/llms.txt" type="text/plain">llms.txt</a>
+      </li>
+      <li class="inline-block mr-2">
+        <a href="{{ site.url }}/jsonld.json" type="application/ld+json">json-ld</a>
+      </li>
+      <li class="inline-block mr-2">
+        <a href="{{ site.url }}/impressum">{{ site.data[site.active_lang].i18n-strings.footer_imprint }}</a>
+      </li>
+      <li class="inline-block">
+        {{ site.data[site.active_lang].i18n-strings.switch_language }}{%- include language-switch.html -%}
+      </li>
+    </ul>
+  </div>
+</div>

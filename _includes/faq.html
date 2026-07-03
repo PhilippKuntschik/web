@@ -1,0 +1,21 @@
+{% comment %}
+
+Usage: add `faq:` to front matter (array of {q, a} objects).
+The include is loaded automatically by post.html and page.html layouts.
+
+Renders collapsible <details>/<summary> sections with H2 headings.
+
+{% endcomment %}
+
+{% if page.faq.size > 0 %}
+<div class="col-10 mt-1">
+  {% for item in page.faq %}
+  <details class="faq-item border-bottom-thin">
+    <summary><h2>{{ item.q }}</h2></summary>
+    <div class="faq-answer py-1">
+      {{ item.a | markdownify }}
+    </div>
+  </details>
+  {% endfor %}
+</div>
+{% endif %}

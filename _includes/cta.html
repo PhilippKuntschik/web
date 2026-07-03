@@ -1,0 +1,17 @@
+{% comment %}
+
+Usage:
+{% include cta.html title="Überschrift" text="Fliesstext mit [Links](ziel)." action="[Linktext](ziel)" %}
+
+Params:
+    title  (required)  heading (h2)
+    text   (required)  body text, supports markdown (links, bold, lists)
+    action (required)  primary CTA link as markdown link, e.g. [Text](url)
+
+{% endcomment %}
+
+<aside class="cta col-10 sm-width-full">
+  <h2>{{ include.title }}</h2>
+  {{ include.text | markdownify }}
+  <div class="cta-action">{{ include.action | markdownify }}</div>
+</aside>

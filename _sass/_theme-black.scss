@@ -1,0 +1,25 @@
+// Default black theme
+
+// Palette: black #181818, red #E74727, red-small #DC3918, white #fff
+@use "variables" with (
+  $color-background-light: #fff,  // white — body, table rows
+  $color-background-dark: #181818,  // black — hero, contrast surfaces
+  $color-dot-accent: #E74727,   // red
+  $color-foreground: #fff,      // white
+  $color-title: #fff,           // white
+  $color-body-text: #181818,    // black
+  $color-text-accent: #E74727,  // red
+  $color-code: #DC3918,         // red-small
+  $color-nav-link: #E74727,     // red
+  $color-primary-link: #E74727  // red
+);
+
+// Shared partials (used in all themes)
+@use "base";
+@use "components";
+@use "utilities";
+
+.font-smoothing {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

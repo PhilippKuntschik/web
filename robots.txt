@@ -1,0 +1,8 @@
+---
+layout: null
+---
+User-agent: *
+Allow: /
+Disallow: /impressum
+
+Sitemap: {{ "sitemap.xml" | absolute_url }}

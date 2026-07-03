@@ -1,0 +1,45 @@
+{% assign s = site.data[site.active_lang].i18n-strings %}
+
+<div id="thanks" class="callback-response col-10 sm-width-full">
+  <h2>{{ s.contact_thanks_title }}</h2>
+  <p>{{ s.contact_thanks_text }}</p>
+</div>
+<div id="error" class="callback-response col-10 sm-width-full">
+  <h2>{{ s.contact_error_title }}</h2>
+  <p>{{ s.contact_error_text }} <a href="mailto:{{ site.data.global.contact-email }}">{{ site.data.global.contact-email }}</a></p>
+</div>
+
+<div class="cta callback-form col-10 sm-width-full">
+  {% if include.title %}<h2>{{ include.title }}</h2>{% endif %}
+  {% if include.text %}{{ include.text | markdownify }}{% endif %}
+  {% if include.action %}<div class="cta-action">{{ include.action | markdownify }}</div>{% endif %}
+  
+  <form class="mt-3" action="{{ site.data.global.callback-api }}" method="POST"
+        toolname="sendMessage"
+        tooldescription="Send a message to Philipp Kuntschik, a consultant for data strategy, AI governance, and cybersecurity based in Switzerland. Provide your name, email, and optionally a topic."
+        toolautosubmit>
+    <h3>{{ s.contact_title }}</h3>
+    <div class="mb-2">
+      <label for="cf-person">{{ s.contact_person }}</label>
+      <input type="text" id="cf-person" name="person" placeholder="{{ s.contact_person_hint }}" toolparamdescription="The user's full name and optionally their organization" required>
+    </div>
+    <div class="mb-2">
+      <label for="cf-email">{{ s.contact_email }}</label>
+      <input type="email" id="cf-email" name="email" placeholder="{{ s.contact_email_hint }}" toolparamdescription="The user's email address for follow-up" required>
+    </div>
+    <div class="mb-2">
+      <label for="cf-topic">{{ s.contact_topic }}</label>
+      <textarea id="cf-topic" name="topic" rows="3" placeholder="{{ s.contact_topic_hint }}" toolparamdescription="What the message is about"></textarea>
+    </div>
+    <input type="hidden" name="lang" value="{{ site.active_lang }}">
+    <div class="hp" aria-hidden="true" tabindex="-1">
+      <label for="cf-website">Website</label>
+      <input type="text" id="cf-website" name="website" autocomplete="off">
+    </div>
+    <button type="submit" class="mb-3">
+      <span class="button-label">{{ s.contact_submit }}</span>
+      <span class="button-sending">{{ s.contact_sending }}</span>
+    </button>
+    <p class="col-12"><small>{{ s.contact_privacy }}</small></p>
+  </form>
+</div>

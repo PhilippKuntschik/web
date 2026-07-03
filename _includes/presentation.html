@@ -1,0 +1,41 @@
+{% comment %}
+
+Usage:
+{% include presentation.html path="/p/2026-openclaw-demo" title="OpenClaw Demo" pdf="/assets/de/openclaw-demo/deck.pdf" %}
+
+Params: 
+    path  (required)  presentation URL under /p/
+    title (optional)  accessible iframe title
+    pdf   (optional)  downloadable source PDF; download link only shown if set
+
+{% endcomment %}
+
+<div class="container">
+  <div class="presentation col-10 sm-width-full">
+    <iframe id="deck-{{ include.path | slugify }}" src="{{ include.path }}"
+      title="{{ include.title | default: site.data[site.active_lang].i18n-strings.presentation_title }}" width="100%"
+      height="100%" allowfullscreen></iframe>
+    <noscript>
+      <!-- fallback if javascript is disabled -->
+      <style>iframe[id="deck-{{ include.path | slugify }}"] { display: none; }</style>
+      <img src="/assets/noscript-presentation.svg" alt="This presentation requires JavaScript." width="100%">
+    </noscript>
+  </div>
+  <ul class="list-reset clearfix sm-width-full">
+    {% if include.pdf %}
+    <li class="inline-block mr-3">
+      <a href="{{ include.pdf }}" download>{{ site.data[site.active_lang].i18n-strings.presentation_pdf }}</a>
+    </li>
+    {% endif %}
+    <li class="inline-block mr-3">
+      <a href="#"
+        onclick="document.getElementById('deck-{{ include.path | slugify }}').requestFullscreen();return false;">{{
+        site.data[site.active_lang].i18n-strings.presentation_fullscreen }}</a>
+    </li>
+    <li class="inline-block">
+      <a {% static_href %}href="{{ include.path }}"{% endstatic_href %} target="_blank" rel="noopener">{{
+        site.data[site.active_lang].i18n-strings.presentation_open_tab }}</a>
+    </li>
+
+  </ul>
+</div>

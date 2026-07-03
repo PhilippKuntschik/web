@@ -1,0 +1,7 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+@charset "utf-8";
+
+// Load the selected theme from `sass_dir`; it pulls in the shared partials.
+@use "theme-{{ site.theme_color | default: "black" }}";

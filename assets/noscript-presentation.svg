@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#DAE6E3"/>
+  <text x="480" y="220" text-anchor="middle" fill="#050200" font-family="system-ui, sans-serif" font-size="48">:(</text>
+  <text x="480" y="280" text-anchor="middle" fill="#050200" font-family="system-ui, sans-serif" font-size="20">JavaScript is disabled in this browser,</text>
+  <text x="480" y="310" text-anchor="middle" fill="#050200" font-family="system-ui, sans-serif" font-size="20">so this presentation cannot be loaded.</text>
+  <text x="480" y="360" text-anchor="middle" fill="#050200" font-family="system-ui, sans-serif" font-size="16">You can still access the PDF using the link below.</text>
+</svg>

@@ -1,0 +1,44 @@
+<button class="mobile-nav-toggle" popovertarget="mobile-nav" aria-haspopup="true" aria-label="{{ site.data[site.active_lang].i18n-strings.mobile_nav_label }}">
+  <span class="mobile-nav-icon" aria-hidden="true"></span>
+</button>
+
+<nav id="mobile-nav" popover class="mobile-nav-overlay" aria-label="{{ site.data[site.active_lang].i18n-strings.mobile_nav_label }}">
+  <div class="clearfix px-2 py-1">
+    <button class="mobile-nav-close right" popovertarget="mobile-nav" popovertargetaction="hide" aria-label="{{ site.data[site.active_lang].i18n-strings.mobile_nav_close }}">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+
+  <div class="px-2 pt-3">
+    <ul class="list-reset mobile-nav-links">
+      {% include nav-links.html %}
+    </ul>
+
+    <div class="mobile-nav-shortcuts border-top-thin mt-3 py-3">
+      <ul class="list-reset">
+        <li class="mb-2">
+          <a href="mailto:{{ site.data.global.contact-email }}" class="mobile-nav-shortcut-link">
+            {% include icons/email-icon.html icon_size=24 class="align-middle mr-1" %}
+            <span>{{ site.data[site.active_lang].i18n-strings.mobile_nav_email_label }}</span>
+          </a>
+        </li>
+        <li class="mb-2">
+          <a href="https://linkedin.com/in/{{ site.data.global.linkedin_username }}" class="mobile-nav-shortcut-link">
+            {% include icons/linkedin-icon.html icon_size=24 class="align-middle mr-1" %}
+            <span>LinkedIn</span>
+          </a>
+        </li>
+        <li class="mb-2">
+          <span class="mobile-nav-shortcut-link">
+            {% include icons/location-icon.html class="align-middle mr-1" %}
+            <span>{{ site.data[site.active_lang].i18n-strings.seo_locality }}, {{ site.data[site.active_lang].i18n-strings.seo_region }}</span>
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="border-top-thin py-3">
+      {{ site.data[site.active_lang].i18n-strings.switch_language }}{%- include language-switch.html -%}
+    </div>
+  </div>
+</nav>

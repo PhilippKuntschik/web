@@ -1,0 +1,41 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    {%- assign sorted_pages = site.pages | sort: "nav-order" %}
+    {%- assign sorted_posts = site.posts | sort: "date" | reverse %}
+    {%- assign all_content = sorted_pages | concat: sorted_posts %}
+    {%- assign default_lang = site.default_lang | default: "de" %}
+
+    {%- for item in all_content %}
+        {%- if item.lang == default_lang and item.sitemap != false and item.url != "/404.html" %}
+            {%- if item.priority %}
+                {%- assign prio = item.priority %}
+            {%- elsif item.layout == "home" %}
+                {%- assign prio = "1.0" %}
+            {%- elsif item.layout == "page" %}
+                {%- assign prio = "0.8" %}
+            {%- else %}
+                {%- assign prio = "0.6" %}
+            {%- endif %}
+            <url>
+                <loc>{{ item.url | absolute_url }}</loc>
+            {%- if item.date %}
+                <lastmod>{{ item.date | date_to_xmlschema }}</lastmod>
+            {%- endif %}
+                <priority>{{ prio }}</priority>
+            {%- for lang in site.languages %}
+                {%- if lang == default_lang %}
+                    <xhtml:link rel="alternate" hreflang="{{ lang }}" href="{{ item.url | absolute_url }}" />
+                {%- else %}
+                    {%- assign alt_url = "/" | append: lang | append: item.url %}
+                    <xhtml:link rel="alternate" hreflang="{{ lang }}" href="{{ alt_url | absolute_url }}" />
+                {%- endif %}
+            {%- endfor %}
+        </url>
+        {%- endif %}
+{%- endfor %}
+</urlset>

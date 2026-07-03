@@ -1,0 +1,55 @@
+
+// Theme color config (overridden per theme via `@use "variables" with (...)`)
+$color-background-light: #fff !default;
+$color-background-dark: #111 !default;
+$color-dot-accent: #E74727 !default;
+$color-foreground: #fff !default;
+$color-title: #fff !default;
+$color-body-text: #181818 !default;
+$color-text-accent: #E74727 !default;
+$color-code: #DC3918 !default;
+$color-nav-link: #E74727 !default;
+$color-primary-link: #E74727 !default;
+$color-nav-highlight: #FF791B !default;
+
+
+// Font family
+$body-font-family: "Roboto Flex", "Helvetica Neue", Arial, sans-serif;
+$mono-font-family: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+$body-font-size: 1.25rem;
+$prose-font-size: 1.25rem;
+
+
+// Type scale
+$h0-mobile: 4rem;
+$h0-desktop: 4rem;
+
+$h1-size: 2.5rem !default;
+$h2-size: 2rem !default;
+$h3-size: 1.5rem !default;
+$h4-size: 1.25rem !default;
+$h5-size: 1rem !default;
+$h6-size: 0.75rem !default;
+
+// Default border color
+$color-border: #ddd !default;
+
+// CTA background
+$color-background-cta: #DAE6E3 !default;
+
+// Container width
+$container-width: 64rem;
+
+// Large breakpoint
+$breakpoint-lg: 52em;
+
+// Spacing unit
+$spacer: 8px !default;
+
+// Spacing scale
+$spacer-0: calc($spacer / 2) !default; // 4px
+$spacer-1: $spacer !default; // 8px
+$spacer-2: ($spacer * 2) !default; // 16px
+$spacer-3: ($spacer * 4) !default; // 32px
+$spacer-4: ($spacer * 8) !default; // 64px
+

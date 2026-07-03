@@ -1,0 +1,28 @@
+// Kuntschik theme — warm paper, sage workhorse accent, rare orange pop
+
+// Palette (from the other project):
+@use "variables" with (
+  $color-background-light: #FAF7F5,    // k-bg-light — body, table rows
+  $color-background-dark: #050200,  // k-bg-dark — hero, contrast surfaces
+  $color-dot-accent: #008060,   // k-accent (sage) — rare pop (social dot)
+  $color-foreground: #FAF7F5,   // k-ink — text/borders/icons on hero
+  $color-title: #FAF7F5,        // k-ink
+  $color-body-text: #050200,    // k-ink — body copy
+  $color-text-accent: #008060,  // k-wow (bernstein) — dates & home link
+  $color-code: #008060,         // k-accent (sage) — inline code
+  $color-nav-link: #008060,     // k-wow (bernstein) — nav link hover
+  $color-primary-link: #008060, // k-wow (bernstein) — prose links
+  $color-border: #DDD3C2,       // k-rule — blockquote/table rules
+  $color-background-cta: #DAE6E3, // k-cta — call-to-action surface
+  $color-nav-highlight: #FF791B  // k-nav-highlight — nav CTA button
+);
+
+// Shared partials (used in all themes)
+@use "base";
+@use "components";
+@use "utilities";
+
+.font-smoothing {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

@@ -1,0 +1,40 @@
+<header class="header-background">
+
+  <div class="clearfix border-bottom-thick header-border px-2 ">
+    {% include header.html nav_classes="py-1 header-text font-smoothing" %}
+  </div>
+
+  <div class="container mx-auto px-2 mb-2 clearfix header-text">
+    <h1 class="h0 inline-block col-9 sm-width-full py-4 mt-3 header-title">
+      {{site.data[site.active_lang].i18n-strings.title }}
+    </h1>
+    <p class="h4 lh-condensed font-smoothing mr-lg-4 py-1 prose ">
+      {{site.data[site.active_lang].i18n-strings.description }}
+    </p>
+
+    <div class="clearfix mb-4 py-1">
+      <div class="col-5 sm-width-full left border-top-thin">
+        <div class="table">
+          <div class="inline-block mt-3 mr-1">
+            {% include icons/dot-accent.html %}
+          </div>
+          <div class="inline-block mt-3 mr-1">
+            {% include icons/dot-accent.html %}
+          </div>
+          <div class="inline-block mt-3 mr-1">
+            {% include icons/linkedin.html %}
+          </div>
+          <div class="inline-block mt-3 mr-1">
+            {% include icons/email.html %}
+          </div>
+          <div class="inline-block mt-3 mr-1">
+            {% include icons/github.html %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% include landing/services.html %}
+    
+  </div>
+</header>

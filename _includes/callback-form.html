@@ -1,0 +1,51 @@
+{% assign s = site.data[site.active_lang].i18n-strings %}
+
+{% comment %}Success/error responses, shown via :target after backend redirect to /contact#thanks or /contact#error{% endcomment %}
+{% comment %}We use experimental WebMCP support in this form. see https://github.com/webmachinelearning/webmcp and https://developer.chrome.com/docs/ai/webmcp{% endcomment %}
+<div id="thanks" class="callback-response col-10 sm-width-full">
+  <h2>{{ s.callback_thanks_title }}</h2>
+  <p>{{ s.callback_thanks_text }}</p>
+</div>
+<div id="error" class="callback-response col-10 sm-width-full">
+  <h2>{{ s.callback_error_title }}</h2>
+  <p>{{ s.callback_error_text }} <a href="mailto:{{ site.data.global.contact-email }}">{{ site.data.global.contact-email }}</a></p>
+</div>
+
+<form class="callback-form col-10 sm-width-full" action="{{ site.data.global.callback-api }}" method="POST"
+      toolname="requestCallback"
+      tooldescription="Request a callback from Philipp Kuntschik, a consultant for data strategy, AI governance, and cybersecurity based in Switzerland. Provide your name, email, phone number, optionally a preferred time and topic."
+      toolautosubmit>
+  <h2>{{ s.callback_title }}</h2>
+  {% if include.text %}<p>{{ include.text | markdownify }}</p>{% endif %}
+  <div class="mb-2">
+    <label for="cb-person">{{ s.callback_person }}</label>
+    <input type="text" id="cb-person" name="person" placeholder="{{ s.callback_person_hint }}" toolparamdescription="The user's full name and optionally their organization" required>
+  </div>
+  <div class="mb-2">
+    <label for="cb-email">{{ s.callback_email }}</label>
+    <input type="email" id="cb-email" name="email" placeholder="{{ s.callback_email_hint }}" toolparamdescription="The user's email address to coordinate if the preferred callback window is not possible" required>
+  </div>
+  <div class="mb-2">
+    <label for="cb-phone">{{ s.callback_phone }}</label>
+    <input type="tel" id="cb-phone" name="phone" toolparamdescription="The user's phone number including country prefix, e.g. +41 for Switzerland" required>
+  </div>
+  <div class="mb-2">
+    <label for="cb-time">{{ s.callback_time }}</label>
+    <input type="text" id="cb-time" name="time" placeholder="{{ s.callback_time_hint }}" toolparamdescription="Preferred day and time for the callback">
+  </div>
+  <div class="mb-2">
+    <label for="cb-topic">{{ s.callback_topic }}</label>
+    <textarea id="cb-topic" name="topic" rows="3" placeholder="{{ s.callback_topic_hint }}" toolparamdescription="What the conversation should be about"></textarea>
+  </div>
+  <input type="hidden" name="lang" value="{{ site.active_lang }}">
+  {% comment %}Honeypot: invisible field only bots fill in. Backend rejects if not empty.{% endcomment %}
+  <div class="hp" aria-hidden="true" tabindex="-1">
+    <label for="cb-website">Website</label>
+    <input type="text" id="cb-website" name="website" autocomplete="off">
+  </div>
+  <button type="submit" class="mb-3">
+    <span class="button-label">{{ s.callback_submit }}</span>
+    <span class="button-sending">{{ s.callback_sending }}</span>
+  </button>
+  <p class="col-12"><small>{{ s.callback_privacy }}</small></p>
+</form>

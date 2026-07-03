@@ -1,0 +1,48 @@
+{% assign seo_lang = include.lang | default: site.active_lang %}{% unless include.raw %}<script type="application/ld+json">{% endunless %}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "name": "{{ site.data.global.site_title }}",
+      "url": "{{ site.url }}/",
+      "author": { "@id": "{{ site.url }}/#person" },
+      "publisher": { "@id": "{{ site.url }}/#person" },
+      "inLanguage": ["de", "en"]
+    },
+    {
+      "@type": "Person",
+      "@id": "{{ site.url }}/#person",
+      "name": "{{ site.data.global.site_title }}",
+      "url": "{{ site.url }}/",
+      "image": "{{ site.url }}/assets/pic-squared.jpg",
+      "jobTitle": "{{ site.data[seo_lang].i18n-strings.seo_job_title }}",
+      "knowsAbout": [{% for topic in site.data[seo_lang].i18n-strings.seo_knows_about %}"{{ topic }}"{% unless forloop.last %}, {% endunless %}{% endfor %}],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "{{ site.data[seo_lang].i18n-strings.seo_locality }}",
+        "addressRegion": "{{ site.data[seo_lang].i18n-strings.seo_region }}",
+        "addressCountry": "{{ site.data[seo_lang].i18n-strings.seo_country_code }}"
+      },
+      "sameAs": [{% for link in site.social.links %}"{{ link }}"{% unless forloop.last %}, {% endunless %}{% endfor %}],
+      "affiliation": [
+        { "@type": "Organization", "name": "Cyberfy Consulting AG", "url": "https://cyberfy.ch/artificial-intelligence-data-innovation/" },
+        { "@type": "Organization", "name": "Data Innovation Alliance", "url": "https://data-innovation.org/natural-language-processing-in-action/" },
+        { "@type": "EducationalOrganization", "name": "Fachhochschule Graubünden", "url": "https://www.fhgr.ch/en/persons/person/kuntschik" }
+      ]
+    },
+    {
+      "@type": ["ProfessionalService", "Service"],
+      "@id": "{{ site.url }}/#service",
+      "name": "{{ site.data.global.site_title }}",
+      "url": "{{ site.url }}/",
+      "provider": { "@id": "{{ site.url }}/#person" },
+      "serviceType": "{{ site.data[seo_lang].i18n-strings.seo_service_type }}",
+      "email": "{{ site.data.global.contact-email }}",
+      "areaServed": [{% for city in site.data[seo_lang].i18n-strings.seo_service_areas %}{ "@type": "City", "name": "{{ city }}" }, {% endfor %}{ "@type": "Country", "name": "{{ site.data[seo_lang].i18n-strings.seo_country }}" }],
+      "knowsAbout": [{% for topic in site.data[seo_lang].i18n-strings.seo_knows_about %}"{{ topic }}"{% unless forloop.last %}, {% endunless %}{% endfor %}]
+    }
+  ]
+}
+{% unless include.raw %}</script>{% endunless %}
