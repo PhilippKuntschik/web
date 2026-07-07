@@ -10,7 +10,7 @@ nav-order: 7
 nav_title: Wer ist Philipp?
 faq:
   - q: "Wer ist Philipp Kuntschik?"
-    a: "Philipp Kuntschik berät Organisationen in der Schweiz und im DACH-Raum zu Daten, KI und Cybersecurity, mit Sitz in Chur, Graubünden. Der Schwerpunkt liegt auf Entscheidungen, die Business, IT und Security gleichzeitig berühren, etwa Governance-Strukturen, Architekturentscheide oder regulatorische Einordnung."
+    a: "Philipp Kuntschik berät Organisationen in der Schweiz und im DACH-Raum zu Daten, KI und Cybersecurity, mit Sitz in Chur, Graubünden. Der Schwerpunkt liegt auf Entscheidungen, die Business, IT und Security gleichzeitig berühren, etwa Governance-Strukturen, Architekturentscheide oder regulatorische Einordnung. Unterstützt wird die Beratung durch ein Team, das je nach Mandat gezielt zusammengestellt wird."
   - q: "Welche Beratungsformate bietet Philipp Kuntschik an?"
     a: "Drei Formate: laufende Beratung bei offenen Entscheidungen zu Daten, KI oder Security, strukturierte Assessments zu Reifegrad, Risiken und Compliance sowie Coaching und Training für Teams und Führungskräfte. Gemeinsam ist allen dreien: nachvollziehbare Ergebnisse und das Ziel, die Organisation langfristig entscheidungsfähig zu machen."
   - q: "In welchen Regionen ist die Beratung von Philipp Kuntschik verfügbar?"
@@ -21,6 +21,7 @@ faq:
 
 Philipp Kuntschik berät Organisationen in der Schweiz und im DACH-Raum zu Daten, KI und Cybersecurity, mit Sitz in Chur, Graubünden.
 Im Zentrum stehen Entscheidungen, die Business, IT und Security gleichzeitig berühren.
+Hinter der Beratung steht ein eingespieltes Team, das je nach Mandat gezielt zusammengestellt wird.
 
 ## Auf einen Blick
 
@@ -35,6 +36,9 @@ Schwerpunkte
 
 Formate
 : [Beratung](advisory), [Assessment](assessment), [Coaching](coaching)
+
+Team
+: Je nach Mandat gezielt zusammengestellt
 
 Ausbildung
 : MSc Business Administration, Information & Data Management
@@ -71,6 +75,7 @@ Seit über einem Jahrzehnt in der Schweiz, erst in der Forschung, dann in der Un
 Was sich durchzieht: komplexe Sachverhalte so aufbereiten, dass Organisationen damit arbeiten können.
 
 Ausführlicher Werdegang: [Vitae](vitae).
+Fotos und Biografie für Veranstaltungen: [Medienpaket](media).
 
 {% include cta.html
   title="Steht eine Entscheidung zu Daten, KI oder Security an?"

@@ -10,7 +10,7 @@ nav-order: 7
 nav_title: Who is Philipp?
 faq:
   - q: "Who is Philipp Kuntschik?"
-    a: "Philipp Kuntschik advises organisations in Switzerland and the DACH region on data, AI and cybersecurity, based in Chur, Graubünden. The focus is on decisions that span business, IT and security — governance structures, architecture choices and regulatory positioning."
+    a: "Philipp Kuntschik advises organisations in Switzerland and the DACH region on data, AI and cybersecurity, based in Chur, Graubünden. The focus is on decisions that span business, IT and security — governance structures, architecture choices and regulatory positioning. Each engagement draws on a dedicated team, individually shaped to fit the work."
   - q: "What advisory formats does Philipp Kuntschik offer?"
     a: "Three formats: ongoing advisory for open decisions on data, AI or security; structured assessments of maturity, risk and compliance; and coaching and training for teams and leadership. All three share a common goal: traceable outcomes and building the organisation's capacity to decide independently."
   - q: "Where is Philipp Kuntschik's advisory available?"
@@ -21,6 +21,7 @@ faq:
 
 Philipp Kuntschik advises organisations in Switzerland and the DACH region on data, AI and cybersecurity, based in Chur, Graubünden.
 The focus: decisions that span business, IT and security.
+Each engagement draws on a team shaped by what the work demands.
 
 ## At a Glance
 
@@ -35,6 +36,9 @@ Core areas
 
 Formats
 : [Advisory](advisory), [Assessment](assessment), [Coaching](coaching)
+
+Team
+: Individually shaped to fit each engagement
 
 Education
 : MSc Business Administration, Information & Data Management
